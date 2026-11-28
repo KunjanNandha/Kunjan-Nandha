@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgeline | Six-week network health</title>
+<style>
+  :root{--ink:#19362f;--muted:#53645c;--paper:#fffdf7;--line:#d5dbcd;--rust:#a43e27;--wash:#f0f2e8;--gold:#8a5b16}
+  *{box-sizing:border-box}html{background:#e4e8de}body{margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.35}
+  main{width:210mm;min-height:297mm;margin:20px auto;padding:12mm 14mm 9mm;background:var(--paper)}
+  .masthead{display:flex;justify-content:space-between;border-top:5px solid var(--ink);padding-top:9px;font-size:8pt;letter-spacing:.11em;font-weight:700;text-transform:uppercase}
+  h1{font-size:29pt;line-height:1.04;letter-spacing:-.035em;margin:17px 0 7px;max-width:175mm}
+  .intro{margin:0 0 17px;color:var(--muted);font-size:11pt;max-width:169mm}
+  .visit{display:grid;grid-template-columns:1.37fr 1fr;gap:18px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .eyebrow{font-size:8pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--rust);margin:0 0 6px}
+  h2{font-size:14pt;line-height:1.15;margin:0 0 7px;letter-spacing:-.02em}p{margin:0 0 7px}
+  .visit p{font-size:9.3pt}.order{padding-left:14px;border-left:2px solid var(--rust);margin:9px 0}.order strong{color:var(--rust)}
+  .second{color:var(--muted);font-size:8.5pt!important;margin:8px 0 0}
+  .evidence{background:var(--wash);padding:12px 13px;align-self:stretch}
+  .evidence h3{font-size:10pt;line-height:1.25;margin:0 0 7px}.change{font-size:28pt;font-weight:700;letter-spacing:-.04em;color:var(--rust);line-height:1.1;margin:6px 0}
+  .evidence p{font-size:8.5pt;margin:0 0 7px}.evidence .caution{font-size:8pt;color:var(--muted);margin:9px 0 0}
+  .bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:11px;font-size:8pt}
+  .bar{height:5px;background:#d9dfd0;margin-bottom:5px}.bar.late{background:var(--rust)}
+  .section-title{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px}.section-title h2{margin:0;font-size:14pt}.section-title span{font-size:8pt;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt}col.site{width:13%}col.verdict{width:19%}col.action{width:68%}
+  th{text-align:left;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);padding:6px 5px}
+  td{vertical-align:top;border-bottom:1px solid var(--line);padding:5px}td:first-child{font-weight:700;font-size:10pt}td small{display:block;font-size:7.5pt;font-weight:400;color:var(--muted);margin-top:2px}
+  .label{font-size:8pt;font-weight:700;letter-spacing:.02em}.hold{color:var(--rust)}.fix{color:var(--gold)}.keep{color:var(--ink)}
+  .guardrail{display:grid;grid-template-columns:1fr 1fr;gap:17px;border-bottom:2px solid var(--ink);padding:10px 0 9px;margin-top:2px}.guardrail p{font-size:8.5pt;margin:0}.guardrail strong{display:block;margin-bottom:4px}
+  footer{display:flex;justify-content:space-between;gap:14px;padding-top:8px;font-size:7.5pt;color:var(--muted)}a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  @page{size:A4;margin:0} @media print{html{background:white}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{margin:0;min-height:0}a{text-decoration:none}.visit,table,.guardrail{break-inside:avoid}}
+  @media screen and (max-width:820px){main{width:100%;min-height:0;margin:0;padding:20px}.visit{grid-template-columns:1fr}h1{font-size:26pt}td{font-size:8.5pt}.masthead{font-size:7pt}}
+</style>
+</head>
+<body><main>
+  <header class="masthead"><span>Ridgeline / Coordinator's field note</span><span>1 March – 11 April 2025</span></header>
+  <h1>Send the technician to S04.</h1>
+  <p class="intro">Use the unaffected measurements for the six-week spring summary. Repair the clock and replay errors; hold the specific channels below.</p>
+
+  <section class="visit" aria-label="Technician recommendation">
+    <div>
+      <p class="eyebrow">Next week's one-hour visit</p>
+      <h2>Foothills Community Garden</h2>
+      <p>The garden has a continuing daylight temperature concern and a recently cleared rain gauge. One visit can check both; neither needs a guessed numerical repair.</p>
+      <div class="order">
+        <p><strong>First:</strong> compare the temperature with a ventilated reference during bright daylight. Photograph and inspect the shield's airflow and paint obstruction.</p>
+        <p><strong>Then:</strong> check the rain funnel, level and drainage; use a measured-water tip test. Record before/after readings and the UTC service time.</p>
+      </div>
+      <p class="second"><strong>Runner-up: S07.</strong> Its wind scale changed after replacement. First request the sensor model, output units and logger pulse setting remotely; visit if that cannot resolve it.</p>
+    </div>
+    <aside class="evidence">
+      <h3>S04's extra daytime warmth increased</h3>
+      <div class="change">4.5°C</div>
+      <p>Change in daytime-versus-nighttime temperature difference relative to nearby stations.</p>
+      <div class="bars" aria-label="First seven eligible days minus 0.45 degrees; last seven eligible days plus 4.025 degrees">
+        <div><div class="bar"></div><strong>−0.4°C</strong><br>First 7 eligible days</div>
+        <div><div class="bar late"></div><strong>+4.0°C</strong><br>Last 7 eligible days</div>
+      </div>
+      <p class="caution">A reason to check the exposure, not proof that paint caused the change. Local weather remains an alternative. Keep nighttime readings.</p>
+    </aside>
+  </section>
+
+  <div class="section-title"><h2>What can go into the summary?</h2><span>All dates and times below are UTC.</span></div>
+  <table aria-label="Decisions for all eight stations">
+    <colgroup><col class="site"><col class="verdict"><col class="action"></colgroup>
+    <thead><tr><th>Station</th><th>Decision</th><th>Use and exceptions</th></tr></thead>
+    <tbody>
+      <tr><td>S01<small>Ridge hut</small></td><td><span class="label keep">USE</span></td><td>Use all channels. Keep the low-pressure event: all seven other stations reach their pressure minima within six hours. High-elevation station pressure is naturally low.</td></tr>
+      <tr><td>S02<small>Mesa school</small></td><td><span class="label hold">HOLD PRESSURE</span></td><td>Hold pressure from <strong>21 Mar, 17:20</strong>: a persistent step follows a +6.5 hPa jump. Obtain a reference calibration. Use other channels.</td></tr>
+      <tr><td>S03<small>Library</small></td><td><span class="label hold">HOLD SOME TEMP.</span></td><td>Omit the stuck temperature period <strong>18 Mar, 06:00–21 Mar, 14:00</strong> and four isolated spikes. Use remaining temperature and other channels.</td></tr>
+      <tr><td>S04<small>Garden</small></td><td><span class="label hold">TARGETED HOLDS</span></td><td>Hold temperature when sunlight exceeds 200 W/m² from <strong>15 Mar</strong>, pending a reference check. Hold rain <strong>23 Mar, 06:00–2 Apr, 16:30</strong>: blockage onset is uncertain; the clearing burst is not fresh rain. Use other readings.</td></tr>
+      <tr><td>S05<small>Rec centre</small></td><td><span class="label hold">HOLD RH / LOCATION</span></td><td>Hold humidity <strong>7 Mar, 12:00–11 Mar, 00:00</strong>, including 451 readings above 100%. GPS and the install sheet differ by <strong>20.45 km</strong>; verify identity before mapping or pooling this site's otherwise usable measurements.</td></tr>
+      <tr><td>S06<small>Fire station</small></td><td><span class="label fix">FIX TIME, USE</span></td><td>Add <strong>6 hours</strong> to the affected original logger labels, beginning at corrected time <strong>24 Mar, 16:10</strong>. This recovers <strong>2,639 records</strong>; keep the measurements.</td></tr>
+      <tr><td>S07<small>Farm</small></td><td><span class="label hold">HOLD WIND SPEED</span></td><td>Hold wind speed from <strong>26 Mar</strong>; the wind-to-peer ratio falls to about 0.22 of its previous level after replacement. Verify units and calibration before applying any multiplier. Use other channels.</td></tr>
+      <tr><td>S08<small>Grange hall</small></td><td><span class="label fix">REMOVE REPLAY</span></td><td>Remove the <strong>144 later identical rows</strong> for 5 Apr; keep the first copy. There are <strong>214 missing intervals</strong>, 16 Mar, 14:00–18 Mar, 01:30. Use available records and show the coverage gap.</td></tr>
+    </tbody>
+  </table>
+
+  <section class="guardrail" aria-label="Limits on climate use">
+    <p><strong>No complete-period rain totals for S04 or S08.</strong>Blocked or missing rain is unknown, not zero. Do not spread the garden's 33.4 mm clearing burst over earlier days.</p>
+    <p><strong>Report coverage alongside every statistic.</strong>Keep valid channels at affected stations. State the exact six-week period; it is not the whole spring season.</p>
+  </section>
+  <footer><span>Evidence and exact intervals: <a href="flags.csv">flags.csv</a> · 46 flag rows, including one explicit keep decision.</span><span>UTC throughout · 1 / 1</span></footer>
+</main></body></html>
