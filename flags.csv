@@ -4,6 +4,7 @@ S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,invalid reading,exclude,1 readings 
 S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,sensor flatline,exclude,Exactly 6.5 for 481 consecutive readings over at least 12 hours while a weather sensor should vary.
 S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,isolated temperature spike,exclude,"Temperature -40 C differs by over 15 C from both adjacent readings, which agree within 5 C."
 S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,invalid reading,exclude,1 readings are missing/nonfinite or outside the broad -90 to 60 range; retain other channels.
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,location disagreement,exclude,"Withhold location-based attribution: 982 valid active RMC fixes center on (39.75395, -104.89569), 20.45 km from the install sheet; verify station/receiver identity before changing coordinates."
 S05,rh_pct,2025-03-07 12:10,2025-03-07 12:10,invalid reading,exclude,1 readings are missing/nonfinite or outside the broad 0 to 100 range; retain other channels.
 S05,rh_pct,2025-03-07 13:30,2025-03-07 13:30,invalid reading,exclude,1 readings are missing/nonfinite or outside the broad 0 to 100 range; retain other channels.
 S05,rh_pct,2025-03-07 14:00,2025-03-07 14:00,invalid reading,exclude,1 readings are missing/nonfinite or outside the broad 0 to 100 range; retain other channels.
@@ -33,5 +34,6 @@ S05,rh_pct,2025-03-08 06:50,2025-03-08 07:00,invalid reading,exclude,2 readings 
 S05,rh_pct,2025-03-08 07:30,2025-03-08 08:50,invalid reading,exclude,9 readings are missing/nonfinite or outside the broad 0 to 100 range; retain other channels.
 S05,rh_pct,2025-03-08 09:10,2025-03-08 12:50,invalid reading,exclude,23 readings are missing/nonfinite or outside the broad 0 to 100 range; retain other channels.
 S05,rh_pct,2025-03-08 13:10,2025-03-11 00:00,invalid reading,exclude,354 readings are missing/nonfinite or outside the broad 0 to 100 range; retain other channels.
+S06,all,2025-03-24 16:10,2025-04-11 23:50,logger clock offset,correct,"Add +360 minutes to original logger labels at data rows 3410-6048; consecutive checksum-valid active RMC fixes and the source-order clock jump agree, and flag bounds are corrected UTC."
 S08,all,2025-03-16 14:00,2025-03-18 01:30,missing records,exclude,No rows for 214 expected intervals; do not fill or count missing rain as zero.
 S08,all,2025-04-05 00:00,2025-04-05 23:50,replayed records,correct,Drop only the 144 later identical occurrences at data rows 5835-5978; retain the first copy.

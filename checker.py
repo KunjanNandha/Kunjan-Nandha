@@ -195,15 +195,175 @@ def baseline(stations):
     return flags
 
 
-def check(folder, mode="baseline"):
+def nmea_position(value, hemisphere):
+    number = float(value)
+    degrees = int(number // 100)
+    minutes = number - 100 * degrees
+    if not 0 <= minutes < 60 or hemisphere not in ("N", "S", "E", "W"):
+        raise ValueError("Invalid NMEA coordinate")
+    return (degrees + minutes / 60) * (-1 if hemisphere in ("S", "W") else 1)
+
+
+def distance_km(lat1, lon1, lat2, lon2):
+    p, q = math.radians(lat1), math.radians(lat2)
+    a = math.sin((q-p)/2)**2 + math.cos(p)*math.cos(q)*math.sin(math.radians(lon2-lon1)/2)**2
+    return 12742 * math.asin(min(1, math.sqrt(a)))
+
+
+def read_gps(path):
+    """Never use a bad checksum or a void fix to establish position/time.
+
+    RMC carries its own UTC date; GGA lacks a date and cannot resolve day errors.
+    GGA quality/satellites/HDOP and MSL altitude are retained for diagnostics.
+    """
+    fixes, gga, rejected = [], [], Counter()
+    if not path.exists():
+        return fixes, gga, Counter({"missing_file": 1})
+    for line in path.read_text(encoding="ascii", errors="replace").splitlines():
+        try:
+            logger, sentence = line.split(",", 1)
+            logger = datetime.fromisoformat(logger)
+            if not sentence.startswith("$"):
+                raise ValueError("Missing sentence start")
+            body, checksum = sentence[1:].rsplit("*", 1)
+            check = 0
+            for ch in body:
+                check ^= ord(ch)
+            if check != int(checksum, 16):
+                rejected["checksum"] += 1
+                continue
+            parts = body.split(",")
+            if parts[0].endswith("RMC"):
+                if parts[2] != "A":
+                    rejected["void_fix"] += 1
+                    continue
+                date = datetime.strptime(parts[9] + parts[1][:6], "%d%m%y%H%M%S")
+                date += timedelta(seconds=float(parts[1][4:]) - int(parts[1][4:6]))
+                lat = nmea_position(parts[3], parts[4])
+                lon = nmea_position(parts[5], parts[6])
+                if not -90 <= lat <= 90 or not -180 <= lon <= 180:
+                    raise ValueError("Coordinate outside Earth")
+                fixes.append((logger, date, (date-logger).total_seconds(), lat, lon))
+            elif parts[0].endswith("GGA"):
+                if int(parts[6]) > 0 and int(parts[7]) >= 4 and float(parts[8]) <= 5:
+                    gga.append((logger, float(parts[9])))
+                else:
+                    rejected["gga_quality"] += 1
+            else:
+                rejected["unsupported"] += 1
+        except (ValueError, IndexError):
+            rejected["malformed"] += 1
+    return fixes, gga, rejected
+
+
+def gps_checks(stations, folder):
+    flags, diagnostics = [], {}
+    for s in stations.values():
+        fixes, gga, rejected = read_gps(folder / "gps" / f"{s.sid}.nmea")
+        diagnostics[s.sid] = {"valid_rmc": len(fixes), "valid_gga": len(gga),
+                              "rejected": dict(rejected)}
+        if len(fixes) < 6:
+            continue
+        # Require sustained offsets; seconds of serial/logging latency are harmless.
+        bands = [round(f[2] / 60) for f in fixes]
+        changes = []
+        current = bands[0]
+        if bands[:3] == [current]*3 and abs(current) >= 2:
+            changes.append((0, current, None))
+        for j in range(1, len(fixes)-2):
+            if bands[j] != current and bands[j:j+3] == [bands[j]]*3:
+                changes.append((j, bands[j], current))
+                current = bands[j]
+        corrections = []
+        previous = 0
+        for fix_index, offset, old_offset in changes:
+            if fix_index == 0:
+                boundary = 0
+            else:
+                delta = offset - previous
+                before = fixes[fix_index-1][1]
+                after = fixes[fix_index][1]
+                candidates = [i for i in range(1, len(s.rows))
+                              if abs((s.rows[i].raw_time-s.rows[i-1].raw_time).total_seconds()/60
+                                     - s.interval + delta) < 0.01
+                              and before <= s.rows[i].raw_time+timedelta(minutes=offset) <= after]
+                if len(candidates) != 1:
+                    flags.append(Flag(s.sid, "all", before, after,
+                                      "unresolved clock transition", "exclude",
+                                      "GPS offset changes but its exact data-row boundary is ambiguous; do not align or correct this interval automatically."))
+                    continue
+                boundary = candidates[0]
+            corrections.append((boundary, offset))
+            previous = offset
+        for n, (boundary, offset) in enumerate(corrections):
+            end = corrections[n+1][0] if n+1 < len(corrections) else len(s.rows)
+            block = s.rows[boundary:end]
+            for r in block:
+                r.time = r.raw_time + timedelta(minutes=offset)
+            if offset:
+                flags.append(flag(s, "all", block, "logger clock offset", "correct",
+                                  f"Add {offset:+d} minutes to original logger labels at data rows {boundary+1}-{end}; "
+                                  "consecutive checksum-valid active RMC fixes and the source-order clock jump agree, and flag bounds are corrected UTC."))
+        lat, lon = median([f[3] for f in fixes]), median([f[4] for f in fixes])
+        separation = distance_km(s.lat, s.lon, lat, lon)
+        diagnostics[s.sid].update(latitude=lat, longitude=lon, separation_km=separation,
+                                  median_gga_elevation=median([x[1] for x in gga]))
+        if separation > 0.5:
+            flags.append(flag(s, "metadata", s.rows, "location disagreement", "exclude",
+                              f"Withhold location-based attribution: {len(fixes)} valid active RMC fixes center on "
+                              f"({lat:.5f}, {lon:.5f}), {separation:.2f} km from the install sheet; verify station/receiver identity before changing coordinates."))
+    return flags, diagnostics
+
+
+def solar_elevation(t, lat, lon):
+    """NOAA fractional-year approximation, unrefracted; interval midpoint input.
+
+    Reference: https://gml.noaa.gov/grad/solcalc/solareqns.PDF
+    Used only for broad day/night plausibility, not a radiation calibration.
+    """
+    days = 366 if t.year % 4 == 0 and (t.year % 100 != 0 or t.year % 400 == 0) else 365
+    gamma = 2*math.pi/days*(t.timetuple().tm_yday-1+(t.hour+t.minute/60-12)/24)
+    eot = 229.18*(0.000075+0.001868*math.cos(gamma)-0.032077*math.sin(gamma)
+                  -0.014615*math.cos(2*gamma)-0.040849*math.sin(2*gamma))
+    decl = (0.006918-0.399912*math.cos(gamma)+0.070257*math.sin(gamma)
+            -0.006758*math.cos(2*gamma)+0.000907*math.sin(2*gamma)
+            -0.002697*math.cos(3*gamma)+0.00148*math.sin(3*gamma))
+    minutes = t.hour*60+t.minute+t.second/60+eot+4*lon
+    hour_angle = math.radians((minutes % 1440)/4-180)
+    phi = math.radians(lat)
+    return math.degrees(math.asin(math.sin(phi)*math.sin(decl)
+                                 + math.cos(phi)*math.cos(decl)*math.cos(hour_angle)))
+
+
+def solar_checks(stations):
+    flags = []
+    for s in stations.values():
+        rows = sorted((r for r in s.rows if not r.duplicate), key=lambda r: r.time)
+        for block in groups(rows, lambda r: r.values["ghi_wm2"] > 50 and
+                            solar_elevation(r.time-timedelta(minutes=s.interval/2), s.lat, s.lon) < -6,
+                            s.interval):
+            if len(block)*s.interval >= 60:
+                flags.append(flag(s, "ghi_wm2", block, "sunlight during darkness", "exclude",
+                                  "Irradiance exceeds 50 W/m2 for at least an hour with modeled sun below -6 degrees; check clock and radiation sensor before use."))
+    return flags
+
+
+def check(folder, mode="gps"):
     stations = load_pack(Path(folder))
-    return stations, sorted(baseline(stations), key=lambda f: (f.station_id, f.start_utc, f.channel, f.issue))
+    flags = []
+    if mode != "baseline":
+        gps_flags, _ = gps_checks(stations, Path(folder))
+        flags.extend(gps_flags)
+    flags.extend(baseline(stations))
+    if mode != "baseline":
+        flags.extend(solar_checks(stations))
+    return stations, sorted(flags, key=lambda f: (f.station_id, f.start_utc, f.channel, f.issue))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pack", type=Path, help="extracted folder containing stations.csv, data/, gps/")
-    parser.add_argument("--mode", choices=("baseline",), default="baseline")
+    parser.add_argument("--mode", choices=("baseline", "gps"), default="gps")
     args = parser.parse_args()
     try:
         stations, flags = check(args.pack, args.mode)
