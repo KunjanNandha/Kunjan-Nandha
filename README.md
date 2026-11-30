@@ -1,11 +1,13 @@
-YOUR FULL NAME — complete before submission
-YOUR EMAIL — complete before submission
+Kunjan
+kunjannandha@gmail.com
 VIDEO LINK — add your three-minute recording
-Run: python checker.py "/absolute/path/to/extracted_pack"
+Run: python checker.py "../ridgeline_pack"
 
 # Ridgeline weather checker
 
-Python 3.10 or later; standard library only. Run the command above from this repository's root, replacing the argument with the extracted folder containing `stations.csv`, `data/` and `gps/`. It writes [flags.csv](flags.csv) in the current directory. Inputs are never changed. No downloads or external weather data are needed.
+Python 3.10 or later; standard library only. Extract the source archive into `ridgeline_pack` beside this repository, or replace the command's argument with your extracted folder containing `stations.csv`, `data/` and `gps/`. Run from this repository's root. It writes [flags.csv](flags.csv) in the current directory. Inputs are never changed. No downloads or external weather data are needed.
+
+The name and email above come from the local Git configuration; the full applicant name is not confirmed. No recording link has been supplied or invented.
 
 Read [report.html](report.html) in a browser; print on A4 at 100%, without browser headers/footers. The report recommends S04 and identifies channel-specific exceptions, rather than rejecting whole stations.
 
@@ -50,6 +52,8 @@ Peer-threshold sensitivity is exposed through `--sensitivity 0.8` and `--sensiti
 
 This is a retrospective audit, not an unattended monitoring system. Slow/small faults, correlated failures and real local weather can defeat peer checks. Temperature heating is a hypothesis, not proven paint damage; rain-blockage onset and within-day wind-replacement timing are unresolved. Missing rain stays unknown. Do not apply guessed pressure or wind calibration factors.
 
-[DECISIONS.md](DECISIONS.md) contains prompts only: the applicant must write its answers and perform the final calculation independently. Complete the first three README lines, export **all** unedited AI conversations into [ai_logs/](ai_logs/), make the required voiced recording, confirm the deadline, name the public repository correctly and submit the form. These personal/submission steps are not complete. Do not publish the source pack or present this repository as submission-ready while they remain open.
+[DECISIONS.md](DECISIONS.md) is now an explicitly AI-assisted working draft, including the solar-noon calculation. It does **not** satisfy the brief's applicant-authorship or independent-hand-calculation requirements. The applicant must resolve those requirements before submission. Confirm the full name/email, add the voiced recording link, confirm the deadline, name the public repository correctly and submit the form; these steps are not complete.
+
+[ai_logs/aeron-visible-chat.json](ai_logs/aeron-visible-chat.json) is a timestamped export of this conversation's available user-visible messages and tool calls/results, preserving failed attempts and original wording. It is a snapshot through its recorded cutoff: refresh it after subsequent replies, and add exports of any other AI conversations used. System/developer instructions and private internal records are outside the visible-chat export. Do not publish the source pack or present the package as submission-ready while required items remain open.
 
 Technical references used: [SBG Systems NMEA message definitions](https://developer.sbg-systems.com/sbgECom/5.6/nmea_msg.html), [NOAA solar-position approximation](https://gml.noaa.gov/grad/solcalc/solareqns.PDF), [NWS station-pressure definitions](https://www.weather.gov/bou/pressure_definitions). Sources support parsing/physics, not station-specific fault claims.
