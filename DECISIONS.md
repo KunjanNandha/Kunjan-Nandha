@@ -4,7 +4,7 @@
 
 Have the technician come to S04, Foothills Community Garden, in the daylight hours. The temperature at the time of the day has been warming at this station compared to other stations and their own nighttime temperature: the difference at the time of day increased by 4.5 C across the pack. The rain gauge was also recently cleaned out, and a visit can address two issues.
 
-Take a reading on a vented reference thermometer next to the station and take a photo. In the first 10 minutes take that comparison, then in the next 20 minutes inspect the shield airflow, any nearby object that could obstruct painting, and the rain funnel, drainage, level response and tipping response for a given water volume, with a documented gauge area; then in the next 20 minutes, inspect the rain funnel, drainage, level response and tipping response for a measured quantity of water. Set aside the last 10 minutes before/after to configure and for the UTC service time.
+Use the first 10 minutes to compare the station temperature with a ventilated reference thermometer and photograph the exposure. Spend the next 20 minutes inspecting shield airflow, nearby surfaces and any paint blocking ventilation. Use the next 20 minutes to inspect the rain funnel, drainage and level, then test tipping response with a measured water volume and documented gauge area. Reserve the last 10 minutes for before/after readings, configuration details and the UTC service time.
 
 S07 is the second choice. The model, output units and logger pulse setting can be checked remotely and its wind scale has been changed following the anemometer replacement. There is not enough evidence to choose a correction factor.
 

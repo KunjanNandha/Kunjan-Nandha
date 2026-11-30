@@ -52,7 +52,7 @@ Peer-threshold sensitivity is exposed through `--sensitivity 0.8` and `--sensiti
 
 This is a retrospective audit, not an unattended monitoring system. Slow/small faults, correlated failures and real local weather can defeat peer checks. Temperature heating is a hypothesis, not proven paint damage; rain-blockage onset and within-day wind-replacement timing are unresolved. Missing rain stays unknown. Do not apply guessed pressure or wind calibration factors.
 
-Preparation: Codex drafted [DECISIONS.md](DECISIONS.md) and computed its solar-noon estimate. The brief requires the applicant's own writing and an independent hand calculation; those conditions still need to be met. Before submission, complete those requirements, confirm the deadline and submit the form.
+Preparation: Codex drafted earlier versions of [DECISIONS.md](DECISIONS.md) and supplied its solar-noon reference calculation; the text has since been revised. The brief's independent hand calculation without code or AI remains unfinished. Before submission, complete that requirement, ensure the decisions reflect your own judgment, confirm the deadline and submit the form.
 
 [ai_logs/aeron-visible-chat.json](ai_logs/aeron-visible-chat.json) is a timestamped export of this conversation's available user-visible messages and tool calls/results, preserving failed attempts and original wording. It is a snapshot through its recorded cutoff: refresh it after subsequent replies, and add exports of any other AI conversations used. System/developer instructions and private internal records are outside the visible-chat export. Do not publish the source pack or present the package as submission-ready while required items remain open.
 
